@@ -1,0 +1,10 @@
+name: FunctionForge
+version: '${version}'
+
+main: com.gmail.necnionch.myplugin.functionforge.bukkit.FunctionForgePlugin
+api-version: '1.21.11'
+load: STARTUP
+
+authors: [ Necnion8 ]
+website: https://github.com/Necnion8/FunctionForge
+description: function や execute でできることを拡張するプラグイン

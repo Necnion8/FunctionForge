@@ -1,0 +1,43 @@
+# FunctionForge
+function や execute コマンドを使ったゲーム開発のできることを拡張するプラグイン
+
+## 前提
+- Paper 1.21.11
+- Java 21
+
+## 機能
+### 以前のバージョン
+Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
+
+**統合済み**
+- なし
+
+**統合予定**
+- [AsyncFunctionReload](https://github.com/Necnion8/AsyncFunctionReload) - データパック .mcfunction の高速リロード
+  - .mcfunction の非同期リロード
+- ConsoleOutputCommand - コンソールログを書き込み
+  - ログコマンド
+- MobTarget - モブの敵対ターゲット制御
+  - ターゲットコマンド
+- PlayerMotionNBT - プレイヤーの Motion 制御
+  - Entity#setVelocity 設定コマンド
+- [SideboardPerPlayer](https://github.com/Necnion8/SideboardPerPlayer) - 情報表示用スコアボード表示機能
+  - スコアボード実装
+  - スコアボード切り替えコマンド
+- SimpleProjectileKnockback - 雪玉ノックバック制御
+  - 飛び道具イベント処理
+- [CommandExtensionLib](https://github.com/Necnion8/CommandExtensionLib) - コマンド拡張プラグインの前提
+  - Tellraw JSON から文字列への変換
+  - function の実行
+- [CEFriendlyFire](https://github.com/Necnion8/CEFriendlyFire) - チーム非依存のフレンドリーファイア制御
+  - ダメージイベント処理
+- [CELevelSystem](https://github.com/Necnion8/CELevelSystem) - レベルシステム
+  - 経験値とレベル設定コマンド
+- [CERespawnScreen](https://github.com/Necnion8/CERespawnScreen) - 疑似リスポーン画面機能
+  - けっこうな処理
+- [CETeamSetPrefix](https://github.com/Necnion8/CETeamSetPrefix) - チーム制御の補助
+  - Team#setPrefix
+
+**統合せず独立**
+- [CEStageGenerator](https://github.com/Necnion8/CEStageGenerator) - ステージ制御
+- [CEGUIPanel](https://github.com/Necnion8/CEGUIPanel) - コマンド機能を統合したGUI作成
