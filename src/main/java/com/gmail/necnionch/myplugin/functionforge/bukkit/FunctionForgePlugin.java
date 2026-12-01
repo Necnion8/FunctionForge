@@ -1,33 +1,51 @@
 package com.gmail.necnionch.myplugin.functionforge.bukkit;
 
-import net.minecraft.server.MinecraftServer;
-import org.bukkit.Bukkit;
-import org.bukkit.craftbukkit.CraftServer;
+import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.Feature;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
+import java.util.logging.Level;
 
 public final class FunctionForgePlugin extends JavaPlugin {
 
+    private final List<Feature> features;
+
+    public FunctionForgePlugin(List<Feature> features) {
+        this.features = features;
+    }
+
     @Override
     public void onEnable() {
-        test();
+        enableFeatures();
+
+        if (!getServer().getOnlinePlayers().isEmpty()) {
+            getServer().dispatchCommand(getServer().getConsoleSender(), "reload");
+        }
     }
 
     @Override
     public void onDisable() {
+        disableFeatures();
     }
 
-    private void test() {
-        MinecraftServer server = ((CraftServer) Bukkit.getServer()).getServer();
+    private void enableFeatures() {
+        for (Feature feature : features) {
+            try {
+                feature.onEnable();
+            } catch (Exception e) {
+                getLogger().log(Level.WARNING, "Failed to enable " + feature.getName() + " feature", e);
+            }
+        }
+    }
 
-        // NMS 接続確認
-        getLogger().info("NMS connection successful!");
-
-        // NMS のメソッド呼び出し
-        String version = server.getServerVersion();
-        int playerCount = server.getPlayerCount();
-
-        getLogger().info("NMS version: " + version);
-        getLogger().info("NMS player count: " + playerCount);
+    private void disableFeatures() {
+        for (Feature feature : features) {
+            try {
+                feature.onDisable();
+            } catch (Exception e) {
+                getLogger().log(Level.WARNING, "Failed to disable " + feature.getName() + " feature", e);
+            }
+        }
     }
 
 }

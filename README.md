@@ -10,13 +10,16 @@ function や execute コマンドを使ったゲーム開発のできること�
 Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
 
 **統合済み**
-- なし
+- ConsoleOutputCommand
+  - ログコマンド
+    - `/ff log [info] <message>`
+    - `/ff log warn <message>`
+    - `/ff log error <message>`
+    - `/ff log debug <message>`
 
 **統合予定**
 - [AsyncFunctionReload](https://github.com/Necnion8/AsyncFunctionReload) - データパック .mcfunction の高速リロード
   - .mcfunction の非同期リロード
-- ConsoleOutputCommand - コンソールログを書き込み
-  - ログコマンド
 - MobTarget - モブの敵対ターゲット制御
   - ターゲットコマンド
 - PlayerMotionNBT - プレイヤーの Motion 制御
