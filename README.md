@@ -40,6 +40,11 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
 - SimpleProjectileKnockback - 飛び道具によるノックバック制御
   - ノックバックを起こせる対象を設定 (対象: 雪玉、卵、エンダーパール、釣り竿)
     - `/ff knockback projectile (players) <true/false>`
+- [CEFriendlyFire](https://github.com/Necnion8/CEFriendlyFire) - グループ内ダメージ無効化制御
+  - グループ化 (既存のグループから脱退)
+    - `/ff friendlyfire group (entities)`
+  - グループ解除
+    - `/ff friendlyfire remove (entities)`
 
 **統合予定**
 - [AsyncFunctionReload](https://github.com/Necnion8/AsyncFunctionReload) - データパック .mcfunction の高速リロード
@@ -50,8 +55,6 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
 - [CommandExtensionLib](https://github.com/Necnion8/CommandExtensionLib) - コマンド拡張プラグインの前提
   - Tellraw JSON から文字列への変換
   - function の実行
-- [CEFriendlyFire](https://github.com/Necnion8/CEFriendlyFire) - チーム非依存のフレンドリーファイア制御
-  - ダメージイベント処理
 - [CELevelSystem](https://github.com/Necnion8/CELevelSystem) - レベルシステム
   - 経験値とレベル設定コマンド
 - [CERespawnScreen](https://github.com/Necnion8/CERespawnScreen) - 疑似リスポーン画面機能

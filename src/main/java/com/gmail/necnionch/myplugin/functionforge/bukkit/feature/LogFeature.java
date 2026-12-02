@@ -48,31 +48,30 @@ public class LogFeature extends Feature {
 
     @Override
     public void registerCommands(LiteralArgumentBuilder<CommandSourceStack> builder) {
-        builder.then(Commands.literal("log")
+        LiteralArgumentBuilder<CommandSourceStack> b = Commands.literal("log");
+        b.then(Commands.argument("message", StringArgumentType.greedyString())
+                .executes(this::executeInfo)
+        );
+        b.then(Commands.literal("info")
                 .then(Commands.argument("message", StringArgumentType.greedyString())
-                        .executes(this::executeInfo)
-                )
-                .then(Commands.literal("info")
-                        .then(Commands.argument("message", StringArgumentType.greedyString())
-                                .executes(this::executeInfo)
-                        )
-                )
-                .then(Commands.literal("warn")
-                        .then(Commands.argument("message", StringArgumentType.greedyString())
-                                .executes(this::executeWarning)
-                        )
-                )
-                .then(Commands.literal("error")
-                        .then(Commands.argument("message", StringArgumentType.greedyString())
-                                .executes(this::executeError)
-                        )
-                )
-                .then(Commands.literal("debug")
-                        .then(Commands.argument("message", StringArgumentType.greedyString())
-                                .executes(this::executeDebug)
-                        )
+                        .executes(this::executeInfo))
+        );
+        b.then(Commands.literal("warn")
+                .then(Commands.argument("message", StringArgumentType.greedyString())
+                        .executes(this::executeWarning)
                 )
         );
+        b.then(Commands.literal("error")
+                .then(Commands.argument("message", StringArgumentType.greedyString())
+                        .executes(this::executeError)
+                )
+        );
+        b.then(Commands.literal("debug")
+                .then(Commands.argument("message", StringArgumentType.greedyString())
+                        .executes(this::executeDebug)
+                )
+        );
+        builder.then(b);
     }
 
     public void send(Level level, Component component, @Nullable CommandContext<CommandSourceStack> context) {

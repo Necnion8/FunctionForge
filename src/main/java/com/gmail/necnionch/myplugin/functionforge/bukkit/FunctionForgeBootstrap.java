@@ -35,6 +35,7 @@ public final class FunctionForgeBootstrap implements PluginBootstrap {
         features.add(new MobTargetFeature());
         features.add(new EntityMotionFeature());
         features.add(new KnockbackFeature());
+        features.add(new EntityFriendlyFireFeature());
     }
 
     private void registerCommands(Commands commands) {

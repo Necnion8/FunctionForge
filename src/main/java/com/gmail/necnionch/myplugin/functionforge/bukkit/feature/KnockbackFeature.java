@@ -44,15 +44,15 @@ public class KnockbackFeature extends Feature implements Listener {
 
     @Override
     public void registerCommands(LiteralArgumentBuilder<CommandSourceStack> builder) {
-        builder.then(Commands.literal("knockback")
-                .then(Commands.literal("projectile")
-                        .then(Commands.argument("players", ArgumentTypes.players())
-                                .then(Commands.argument("knockback", BoolArgumentType.bool())
-                                        .executes(this::executeProjectile)
-                                )
+        LiteralArgumentBuilder<CommandSourceStack> b = Commands.literal("knockback");
+        b.then(Commands.literal("projectile")
+                .then(Commands.argument("players", ArgumentTypes.players())
+                        .then(Commands.argument("knockback", BoolArgumentType.bool())
+                                .executes(this::executeProjectile)
                         )
                 )
         );
+        builder.then(b);
     }
 
     private int executeProjectile(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

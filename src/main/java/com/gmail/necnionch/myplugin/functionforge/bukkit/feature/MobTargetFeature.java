@@ -27,38 +27,38 @@ public class MobTargetFeature extends Feature{
 
     @Override
     public void registerCommands(LiteralArgumentBuilder<CommandSourceStack> builder) {
-        builder.then(Commands.literal("target")
-                .then(Commands.literal("get")
-                        .then(Commands.argument("entities", ArgumentTypes.entities())
-                                .executes(c -> executeGetEntities(c, false))
-                                .then(Commands.argument("targets", ArgumentTypes.entities())
-                                        .executes(c -> executeGetEntities(c, true))
-                                )
-                        )
-                )
-                .then(Commands.literal("set")
-                        .then(Commands.argument("entities", ArgumentTypes.entities())
-                                .then(Commands.argument("target", ArgumentTypes.entity())
-                                        .executes(this::executeSetEntities)
-                                )
-                        )
-                )
-                .then(Commands.literal("force")
-                        .then(Commands.argument("entities", ArgumentTypes.entities())
-                                .then(Commands.argument("target", ArgumentTypes.entity())
-                                        .executes(this::executeForceEntities)
-                                )
-                        )
-                )
-                .then(Commands.literal("remove")
-                        .then(Commands.argument("entities", ArgumentTypes.entities())
-                                .executes(c -> executeRemoveEntities(c, false))
-                                .then(Commands.argument("targets", ArgumentTypes.entities())
-                                        .executes(c -> executeRemoveEntities(c, true))
-                                )
+        LiteralArgumentBuilder<CommandSourceStack> b = Commands.literal("target");
+        b.then(Commands.literal("get")
+                .then(Commands.argument("entities", ArgumentTypes.entities())
+                        .executes(c -> executeGetEntities(c, false))
+                        .then(Commands.argument("targets", ArgumentTypes.entities())
+                                .executes(c -> executeGetEntities(c, true))
                         )
                 )
         );
+        b.then(Commands.literal("set")
+                .then(Commands.argument("entities", ArgumentTypes.entities())
+                        .then(Commands.argument("target", ArgumentTypes.entity())
+                                .executes(this::executeSetEntities)
+                        )
+                )
+        );
+        b.then(Commands.literal("force")
+                .then(Commands.argument("entities", ArgumentTypes.entities())
+                        .then(Commands.argument("target", ArgumentTypes.entity())
+                                .executes(this::executeForceEntities)
+                        )
+                )
+        );
+        b.then(Commands.literal("remove")
+                .then(Commands.argument("entities", ArgumentTypes.entities())
+                        .executes(c -> executeRemoveEntities(c, false))
+                        .then(Commands.argument("targets", ArgumentTypes.entities())
+                                .executes(c -> executeRemoveEntities(c, true))
+                        )
+                )
+        );
+        builder.then(b);
     }
 
     private int executeGetEntities(CommandContext<CommandSourceStack> context, boolean hasTargets) throws CommandSyntaxException {
