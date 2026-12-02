@@ -16,12 +16,23 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
     - `/ff log warn <message>`
     - `/ff log error <message>`
     - `/ff log debug <message>`
+- MobTarget - モブの敵対ターゲット制御
+  - ターゲット確認 (ターゲットしている数を返す)
+    - `/ff target get (entities)`
+  - ターゲット確認 (`targets` をターゲットしている数を返す)
+    - `/ff target get (entities) [targets]`
+  - ターゲット設定 (既存のターゲットがない場合のみ成功)
+    - `/ff target set (entities) (targets)`
+  - ターゲット設定 (既存のターゲットを上書き)
+    - `/ff target force (entities) (targets)`
+  - ターゲットを全て解除
+    - `/ff target remove (entities)`
+  - `targets` をターゲットしている Mob のみ解除
+    - `/ff target remove (entities) [targets]`
 
 **統合予定**
 - [AsyncFunctionReload](https://github.com/Necnion8/AsyncFunctionReload) - データパック .mcfunction の高速リロード
   - .mcfunction の非同期リロード
-- MobTarget - モブの敵対ターゲット制御
-  - ターゲットコマンド
 - PlayerMotionNBT - プレイヤーの Motion 制御
   - Entity#setVelocity 設定コマンド
 - [SideboardPerPlayer](https://github.com/Necnion8/SideboardPerPlayer) - 情報表示用スコアボード表示機能

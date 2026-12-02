@@ -2,6 +2,7 @@ package com.gmail.necnionch.myplugin.functionforge.bukkit;
 
 import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.Feature;
 import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.LogFeature;
+import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.MobTargetFeature;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -33,6 +34,7 @@ public final class FunctionForgeBootstrap implements PluginBootstrap {
 
     private void loadFeatures() {
         features.add(new LogFeature());
+        features.add(new MobTargetFeature());
     }
 
     private void registerCommands(Commands commands) {
