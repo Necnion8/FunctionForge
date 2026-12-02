@@ -37,6 +37,9 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
     - `/ff motion set (entities) z (y)`
   - 速度を加算
     - `/ff motion add (entities) (x) (y) (z)` 
+- SimpleProjectileKnockback - 飛び道具によるノックバック制御
+  - ノックバックを起こせる対象を設定 (対象: 雪玉、卵、エンダーパール、釣り竿)
+    - `/ff knockback projectile (players) <true/false>`
 
 **統合予定**
 - [AsyncFunctionReload](https://github.com/Necnion8/AsyncFunctionReload) - データパック .mcfunction の高速リロード
@@ -44,8 +47,6 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
 - [SideboardPerPlayer](https://github.com/Necnion8/SideboardPerPlayer) - 情報表示用スコアボード表示機能
   - スコアボード実装
   - スコアボード切り替えコマンド
-- SimpleProjectileKnockback - 雪玉ノックバック制御
-  - 飛び道具イベント処理
 - [CommandExtensionLib](https://github.com/Necnion8/CommandExtensionLib) - コマンド拡張プラグインの前提
   - Tellraw JSON から文字列への変換
   - function の実行

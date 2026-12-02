@@ -1,9 +1,6 @@
 package com.gmail.necnionch.myplugin.functionforge.bukkit;
 
-import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.EntityMotionFeature;
-import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.Feature;
-import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.LogFeature;
-import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.MobTargetFeature;
+import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.*;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -37,6 +34,7 @@ public final class FunctionForgeBootstrap implements PluginBootstrap {
         features.add(new LogFeature());
         features.add(new MobTargetFeature());
         features.add(new EntityMotionFeature());
+        features.add(new KnockbackFeature());
     }
 
     private void registerCommands(Commands commands) {
