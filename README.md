@@ -29,12 +29,18 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
     - `/ff target remove (entities)`
   - `targets` をターゲットしている Mob のみ解除
     - `/ff target remove (entities) [targets]`
+- PlayerMotionNBT - エンティティの速度制御
+  - 速度を設定
+    - `/ff motion set (entities) (x) (y) (z)` 
+    - `/ff motion set (entities) x (x)`
+    - `/ff motion set (entities) y (y)`
+    - `/ff motion set (entities) z (y)`
+  - 速度を加算
+    - `/ff motion add (entities) (x) (y) (z)` 
 
 **統合予定**
 - [AsyncFunctionReload](https://github.com/Necnion8/AsyncFunctionReload) - データパック .mcfunction の高速リロード
   - .mcfunction の非同期リロード
-- PlayerMotionNBT - プレイヤーの Motion 制御
-  - Entity#setVelocity 設定コマンド
 - [SideboardPerPlayer](https://github.com/Necnion8/SideboardPerPlayer) - 情報表示用スコアボード表示機能
   - スコアボード実装
   - スコアボード切り替えコマンド

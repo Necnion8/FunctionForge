@@ -1,5 +1,6 @@
 package com.gmail.necnionch.myplugin.functionforge.bukkit;
 
+import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.EntityMotionFeature;
 import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.Feature;
 import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.LogFeature;
 import com.gmail.necnionch.myplugin.functionforge.bukkit.feature.MobTargetFeature;
@@ -35,6 +36,7 @@ public final class FunctionForgeBootstrap implements PluginBootstrap {
     private void loadFeatures() {
         features.add(new LogFeature());
         features.add(new MobTargetFeature());
+        features.add(new EntityMotionFeature());
     }
 
     private void registerCommands(Commands commands) {
