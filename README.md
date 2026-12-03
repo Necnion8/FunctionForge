@@ -37,6 +37,8 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
     - `/ff motion set (entities) z (y)`
   - 速度を加算
     - `/ff motion add (entities) (x) (y) (z)` 
+  - 速度を乗算
+    - `/ff motion mul (entities) (x) (y) (z)`
 - SimpleProjectileKnockback - 飛び道具によるノックバック制御
   - ノックバックを起こせる対象を設定 (対象: 雪玉、卵、エンダーパール、釣り竿)
     - `/ff knockback projectile (players) <true/false>`

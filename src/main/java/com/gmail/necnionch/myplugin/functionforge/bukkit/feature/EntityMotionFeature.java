@@ -21,6 +21,15 @@ import java.util.List;
 
 public class EntityMotionFeature extends Feature {
 
+    private static final double MAX_SPEED = 512.0;
+    private static final double MAX_SPEED_SQ = MAX_SPEED * MAX_SPEED;
+
+    private static boolean isFinite(Vector vector) {
+        return Double.isFinite(vector.getX())
+                && Double.isFinite(vector.getY())
+                && Double.isFinite(vector.getZ());
+    }
+
     public EntityMotionFeature(PluginMeta owner) {
         super(owner, "entity_motion");
     }
@@ -59,7 +68,18 @@ public class EntityMotionFeature extends Feature {
                         .then(Commands.argument("x", FloatArgumentType.floatArg())
                                 .then(Commands.argument("y", FloatArgumentType.floatArg())
                                         .then(Commands.argument("z", FloatArgumentType.floatArg())
-                                                .executes(this::executeAdd)
+                                                .executes(c -> executeModify(c, Vector::add))
+                                        )
+                                )
+                        )
+                )
+        );
+        b.then(Commands.literal("mul")
+                .then(Commands.argument("entities", ArgumentTypes.entities())
+                        .then(Commands.argument("x", FloatArgumentType.floatArg())
+                                .then(Commands.argument("y", FloatArgumentType.floatArg())
+                                        .then(Commands.argument("z", FloatArgumentType.floatArg())
+                                                .executes(c -> executeModify(c, Vector::multiply))
                                         )
                                 )
                         )
@@ -95,7 +115,7 @@ public class EntityMotionFeature extends Feature {
         return entities.size();
     }
 
-    private int executeAdd(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private int executeModify(CommandContext<CommandSourceStack> context, VelocityModifier modifier) throws CommandSyntaxException {
         FFCommandSourceStack source = FFCommandSourceStack.of(context.getSource());
 
         List<Entity> entities = context.getArgument("entities", EntitySelectorArgumentResolver.class).resolve(context.getSource());
@@ -107,7 +127,13 @@ public class EntityMotionFeature extends Feature {
         Vector motion = new Vector(x, y, z);
 
         for (Entity entity : entities) {
-            Vector velocity = entity.getVelocity().add(motion);
+            Vector velocity = modifier.apply(entity.getVelocity().clone(), motion);
+
+            double lengthSq = velocity.lengthSquared();
+            if (lengthSq > MAX_SPEED_SQ) {
+                double scale = MAX_SPEED / Math.sqrt(lengthSq);
+                velocity.multiply(scale);
+            }
             entity.setVelocity(velocity);
         }
 
@@ -125,6 +151,10 @@ public class EntityMotionFeature extends Feature {
             Float z = parseZ ? context.getArgument("z value", float.class) : null;
             return executeSet(context, x, y, z);
         };
+    }
+
+    private interface VelocityModifier {
+        Vector apply(Vector v1, Vector v2);
     }
 
 }
