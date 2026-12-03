@@ -8,6 +8,7 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.EntitySelectorArgumentResolver;
+import io.papermc.paper.plugin.configuration.PluginMeta;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import org.bukkit.entity.Entity;
@@ -20,9 +21,8 @@ import java.util.stream.Collectors;
 
 public class MobTargetFeature extends Feature{
 
-    @Override
-    public String getName() {
-        return "mob_target";
+    public MobTargetFeature(PluginMeta owner) {
+        super(owner, "mob_target");
     }
 
     @Override
@@ -99,7 +99,7 @@ public class MobTargetFeature extends Feature{
             m.append(Component.text(mobs.size() + "体のエンティティが"));
         }
 
-        Set<LivingEntity> targetedEntities = mobs.stream().map(e -> ((Mob) e).getTarget()).collect(Collectors.toSet());
+        Set<LivingEntity> targetedEntities = mobs.stream().map(Mob::getTarget).collect(Collectors.toSet());
         if (targetedEntities.size() == 1) {
             m.append(targetedEntities.iterator().next().teamDisplayName());
         } else {

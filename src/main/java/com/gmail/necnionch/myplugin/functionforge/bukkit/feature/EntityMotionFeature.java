@@ -10,6 +10,7 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.EntitySelectorArgumentResolver;
+import io.papermc.paper.plugin.configuration.PluginMeta;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import org.bukkit.entity.Entity;
@@ -20,9 +21,8 @@ import java.util.List;
 
 public class EntityMotionFeature extends Feature {
 
-    @Override
-    public String getName() {
-        return "entity_motion";
+    public EntityMotionFeature(PluginMeta owner) {
+        super(owner, "entity_motion");
     }
 
     @Override

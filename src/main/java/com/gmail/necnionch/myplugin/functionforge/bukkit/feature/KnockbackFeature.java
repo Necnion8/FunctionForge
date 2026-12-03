@@ -9,6 +9,7 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
+import io.papermc.paper.plugin.configuration.PluginMeta;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import org.bukkit.damage.DamageSource;
@@ -31,9 +32,8 @@ public class KnockbackFeature extends Feature implements Listener {
 
     private final Set<Player> projectileKnockback = new HashSet<>();
 
-    @Override
-    public String getName() {
-        return "knockback";
+    public KnockbackFeature(PluginMeta owner) {
+        super(owner, "knockback");
     }
 
     @Override

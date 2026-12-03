@@ -45,23 +45,21 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
     - `/ff friendlyfire group (entities)`
   - グループ解除
     - `/ff friendlyfire remove (entities)`
+- [CommandExtensionLib](https://github.com/Necnion8/CommandExtensionLib) - コマンド拡張プラグインの前提
+  - API [FFUtil](src/main/java/com/gmail/necnionch/myplugin/functionforge/bukkit/util/FFUtil.java) Tellraw JSON の文字列から Component へ変換または値を解決する機能
+  - API [FFUtil](src/main/java/com/gmail/necnionch/myplugin/functionforge/bukkit/util/FFUtil.java) function の実行
+  - API [FunctionForgeFeatures](src/main/java/com/gmail/necnionch/myplugin/functionforge/bukkit/FunctionForgeFeatures.java)によるコマンドの拡張
 
 **統合予定**
 - [AsyncFunctionReload](https://github.com/Necnion8/AsyncFunctionReload) - データパック .mcfunction の高速リロード
   - .mcfunction の非同期リロード
-- [SideboardPerPlayer](https://github.com/Necnion8/SideboardPerPlayer) - 情報表示用スコアボード表示機能
-  - スコアボード実装
-  - スコアボード切り替えコマンド
-- [CommandExtensionLib](https://github.com/Necnion8/CommandExtensionLib) - コマンド拡張プラグインの前提
-  - Tellraw JSON から文字列への変換
-  - function の実行
 - [CELevelSystem](https://github.com/Necnion8/CELevelSystem) - レベルシステム
   - 経験値とレベル設定コマンド
 - [CERespawnScreen](https://github.com/Necnion8/CERespawnScreen) - 疑似リスポーン画面機能
   - けっこうな処理
-- [CETeamSetPrefix](https://github.com/Necnion8/CETeamSetPrefix) - チーム制御の補助
-  - Team#setPrefix
 
-**統合せず独立**
+**統合せず独立** (または廃止)
+- [FFSideboard](https://github.com/Necnion8/FFSideboard) - Tellraw JSON 形式でのスコアボード作成＆表示
 - [CEStageGenerator](https://github.com/Necnion8/CEStageGenerator) - ステージ制御
 - [CEGUIPanel](https://github.com/Necnion8/CEGUIPanel) - コマンド機能を統合したGUI作成
+- ~~[CETeamSetPrefix](https://github.com/Necnion8/CETeamSetPrefix) - チーム接頭辞/接尾辞の設定補助~~ (MC 1.21.5 以上で不要)

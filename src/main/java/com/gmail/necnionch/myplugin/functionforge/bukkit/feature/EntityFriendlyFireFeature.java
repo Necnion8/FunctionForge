@@ -8,6 +8,7 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.EntitySelectorArgumentResolver;
+import io.papermc.paper.plugin.configuration.PluginMeta;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Projectile;
@@ -22,9 +23,8 @@ public class EntityFriendlyFireFeature extends Feature implements Listener {
 
     private final Map<UUID, Set<UUID>> groups = new HashMap<>();
 
-    @Override
-    public String getName() {
-        return "entity_friendlyfire";
+    public EntityFriendlyFireFeature(PluginMeta owner) {
+        super(owner, "entity_friendlyfire");
     }
 
     @Override
