@@ -36,6 +36,7 @@ public final class FunctionForgeBootstrap implements PluginBootstrap {
         FunctionForgeFeatures.register(new EntityMotionFeature(owner));
         FunctionForgeFeatures.register(new KnockbackFeature(owner));
         FunctionForgeFeatures.register(new EntityFriendlyFireFeature(owner));
+        FunctionForgeFeatures.register(new PlayerRespawnFeature(owner));
     }
 
 }

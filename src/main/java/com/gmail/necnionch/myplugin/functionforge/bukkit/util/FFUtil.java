@@ -54,21 +54,24 @@ public class FFUtil {
         return PaperComponents.resolveWithContext(component, context, subject, true);
     }
 
-    public static boolean executeFunction(Player player, String functionId) {
+    public static boolean executeFunction(Player player, Identifier functionId) {
         MinecraftServer server = ((CraftServer) Bukkit.getServer()).getServer();
         ServerFunctionManager manager = server.getFunctions();
 
-        Identifier id = Identifier.parse(functionId);
-        CommandFunction<CommandSourceStack> function = manager.get(id).orElse(null);
-
+        CommandFunction<CommandSourceStack> function = manager.get(functionId).orElse(null);
         if (function == null) return false;
 
         CommandSourceStack source = ((CraftPlayer) player).getHandle()
                 .createCommandSourceStack()
-                .withMaximumPermission(LevelBasedPermissionSet.GAMEMASTER);
+                .withMaximumPermission(LevelBasedPermissionSet.GAMEMASTER)
+                .withSuppressedOutput();
 
         manager.execute(function, source);
         return true;
+    }
+
+    public static boolean executeFunction(Player player, String functionId) {
+        return executeFunction(player, Identifier.parse(functionId));
     }
 
 }

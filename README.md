@@ -45,6 +45,16 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
     - `/ff friendlyfire group (entities)`
   - グループ解除
     - `/ff friendlyfire remove (entities)`
+- [CERespawnScreen](https://github.com/Necnion8/CERespawnScreen) - 疑似リスポーン画面機能
+  - リスポーン設定
+    - `/ff respawn set (players) (respawnSeconds) [timerFunction]`
+  - リスポーン設定の削除 (実行中のリスポーンタイマーは持続します)
+    - `/ff respawn remove (players)`
+  - リスポーン画面の開始 (パラメータで以前の設定を更新できます)
+    - `/ff respawn start (players) [respawnSeconds] [timerFunction]`
+  - リスポーン画面の停止 (ネイティブのリスポーン画面も終了します)
+    - `/ff respawn stop (players) [timerFunction]`
+  - スコアボード `ff_respawn_remaining` に残り時間(秒)が設定されます
 - [CommandExtensionLib](https://github.com/Necnion8/CommandExtensionLib) - コマンド拡張プラグインの前提
   - API [FFUtil](src/main/java/com/gmail/necnionch/myplugin/functionforge/bukkit/util/FFUtil.java) Tellraw JSON の文字列から Component へ変換または値を解決する機能
   - API [FFUtil](src/main/java/com/gmail/necnionch/myplugin/functionforge/bukkit/util/FFUtil.java) function の実行
@@ -55,8 +65,6 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
   - .mcfunction の非同期リロード
 - [CELevelSystem](https://github.com/Necnion8/CELevelSystem) - レベルシステム
   - 経験値とレベル設定コマンド
-- [CERespawnScreen](https://github.com/Necnion8/CERespawnScreen) - 疑似リスポーン画面機能
-  - けっこうな処理
 
 **統合せず独立** (または廃止)
 - [FFSideboard](https://github.com/Necnion8/FFSideboard) - Tellraw JSON 形式でのスコアボード作成＆表示
