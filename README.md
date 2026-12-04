@@ -2,7 +2,7 @@
 function や execute コマンドを使ったゲーム開発のできることを拡張するプラグイン
 
 ## 前提
-- Paper 1.21.11
+- Paper 1.21.11 + NMS
 - Java 21
 
 ## 機能
@@ -70,6 +70,6 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
 
 **統合せず独立** (または廃止)
 - [FFSideboard](https://github.com/Necnion8/FFSideboard) - Tellraw JSON 形式でのスコアボード作成＆表示
-- [CEStageGenerator](https://github.com/Necnion8/CEStageGenerator) - ステージ制御
+- [FFStagegen](https://github.com/Necnion8/https://github.com/Necnion8/FFStagegen) - ゲームステージの生成＆制御
 - [CEGUIPanel](https://github.com/Necnion8/CEGUIPanel) - コマンド機能を統合したGUI作成
 - ~~[CETeamSetPrefix](https://github.com/Necnion8/CETeamSetPrefix) - チーム接頭辞/接尾辞の設定補助~~ (MC 1.21.5 以上で不要)

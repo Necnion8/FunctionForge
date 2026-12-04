@@ -1,6 +1,6 @@
 package com.gmail.necnionch.myplugin.functionforge.bukkit.feature;
 
-import com.gmail.necnionch.myplugin.functionforge.bukkit.util.FFCommandSourceStack;
+import com.gmail.necnionch.myplugin.functionforge.bukkit.command.FFCommandSourceStack;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -23,12 +23,6 @@ public class EntityMotionFeature extends Feature {
 
     private static final double MAX_SPEED = 512.0;
     private static final double MAX_SPEED_SQ = MAX_SPEED * MAX_SPEED;
-
-    private static boolean isFinite(Vector vector) {
-        return Double.isFinite(vector.getX())
-                && Double.isFinite(vector.getY())
-                && Double.isFinite(vector.getZ());
-    }
 
     public EntityMotionFeature(PluginMeta owner) {
         super(owner, "entity_motion");

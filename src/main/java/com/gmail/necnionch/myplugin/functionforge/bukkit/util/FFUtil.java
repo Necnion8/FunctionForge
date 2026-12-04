@@ -1,5 +1,6 @@
 package com.gmail.necnionch.myplugin.functionforge.bukkit.util;
 
+import com.gmail.necnionch.myplugin.functionforge.bukkit.command.BukkitCommandSourceStackBuilder;
 import com.google.gson.JsonSyntaxException;
 import io.papermc.paper.text.PaperComponents;
 import net.kyori.adventure.text.Component;
@@ -11,15 +12,16 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerFunctionManager;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
 import org.bukkit.command.CommandSender;
 import org.bukkit.craftbukkit.CraftServer;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
+import org.bukkit.craftbukkit.command.VanillaCommandWrapper;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
 
 import java.io.IOException;
+import java.util.function.Consumer;
 
-@SuppressWarnings("unused")
+@SuppressWarnings({"unused", "UnusedReturnValue"})
 public class FFUtil {
 
     public final static GsonComponentSerializer GSON_SERIALIZER = GsonComponentSerializer.gson();
@@ -54,24 +56,46 @@ public class FFUtil {
         return PaperComponents.resolveWithContext(component, context, subject, true);
     }
 
-    public static boolean executeFunction(Player player, Identifier functionId) {
+    public static NamespacedKey convertToNamespacedKey(Identifier id) {
+        return new NamespacedKey(id.getNamespace(), id.getPath());
+    }
+
+    public static Identifier convertFromNamespacedKey(NamespacedKey key) {
+        return Identifier.fromNamespaceAndPath(key.getNamespace(), key.getKey());
+    }
+
+    public static boolean executeFunction(CommandSourceStack source, Identifier functionId) {
         MinecraftServer server = ((CraftServer) Bukkit.getServer()).getServer();
         ServerFunctionManager manager = server.getFunctions();
 
         CommandFunction<CommandSourceStack> function = manager.get(functionId).orElse(null);
         if (function == null) return false;
 
-        CommandSourceStack source = ((CraftPlayer) player).getHandle()
-                .createCommandSourceStack()
-                .withMaximumPermission(LevelBasedPermissionSet.GAMEMASTER)
-                .withSuppressedOutput();
-
         manager.execute(function, source);
         return true;
     }
 
-    public static boolean executeFunction(Player player, String functionId) {
-        return executeFunction(player, Identifier.parse(functionId));
+    public static boolean executeFunction(CommandSender sender, Identifier functionId, Consumer<BukkitCommandSourceStackBuilder> builder) {
+        BukkitCommandSourceStackBuilder sourceBuilder = BukkitCommandSourceStackBuilder.of(
+                VanillaCommandWrapper.getListener(sender)
+                        .withMaximumPermission(LevelBasedPermissionSet.GAMEMASTER)
+                        .withSuppressedOutput()
+        );
+        builder.accept(sourceBuilder);
+        return executeFunction(sourceBuilder.build(), functionId);
+    }
+
+    public static boolean executeFunction(CommandSender sender, Identifier functionId) {
+        return executeFunction(sender, functionId, b -> {
+        });
+    }
+
+    public static boolean executeFunction(CommandSender sender, NamespacedKey functionId, Consumer<BukkitCommandSourceStackBuilder> builder) {
+        return executeFunction(sender, convertFromNamespacedKey(functionId), builder);
+    }
+
+    public static boolean executeFunction(CommandSender sender, NamespacedKey functionId) {
+        return executeFunction(sender, functionId, b -> {});
     }
 
 }

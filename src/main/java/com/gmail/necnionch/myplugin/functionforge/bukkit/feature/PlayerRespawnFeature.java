@@ -1,8 +1,8 @@
 package com.gmail.necnionch.myplugin.functionforge.bukkit.feature;
 
-import com.gmail.necnionch.myplugin.functionforge.bukkit.util.FFCommandSourceStack;
+import com.gmail.necnionch.myplugin.functionforge.bukkit.command.FFCommandSourceStack;
+import com.gmail.necnionch.myplugin.functionforge.bukkit.command.argument.FunctionArgument;
 import com.gmail.necnionch.myplugin.functionforge.bukkit.util.FFUtil;
-import com.gmail.necnionch.myplugin.functionforge.bukkit.util.FunctionArgumentType;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -57,13 +57,30 @@ public class PlayerRespawnFeature extends Feature implements Listener {
     }
 
     @Override
+    public void onEnable() {
+        super.onEnable();
+        getTimerObjectiveOrCreate();
+    }
+
+    private Optional<Objective> getTimerObjective() {
+        Scoreboard sb = getServer().getScoreboardManager().getMainScoreboard();
+        return Optional.ofNullable(sb.getObjective(SCORE_NAME));
+    }
+
+    private Objective getTimerObjectiveOrCreate() {
+        Scoreboard sb = getServer().getScoreboardManager().getMainScoreboard();
+        return getTimerObjective().orElseGet(() -> sb.registerNewObjective(SCORE_NAME, Criteria.DUMMY, SCORE_DISPLAY_NAME));
+    }
+
+
+    @Override
     public void registerCommands(LiteralArgumentBuilder<CommandSourceStack> builder) {
         builder.then(Commands.literal("respawn")
                 .then(Commands.literal("set")
                         .then(Commands.argument("players", ArgumentTypes.players())
                                 .then(Commands.argument("respawnSeconds", IntegerArgumentType.integer(1))
                                         .executes(c -> executeSet(c, false))
-                                        .then(FunctionArgumentType.argument("timerFunction")
+                                        .then(FunctionArgument.argument("timerFunction")
                                                 .executes(c -> executeSet(c, true))
                                         )
                                 )
@@ -79,7 +96,7 @@ public class PlayerRespawnFeature extends Feature implements Listener {
                                 .executes(c -> executeStart(c, false, false))
                                 .then(Commands.argument("respawnSeconds", IntegerArgumentType.integer())
                                         .executes(c -> executeStart(c, true, false))
-                                        .then(FunctionArgumentType.argument("timerFunction")
+                                        .then(FunctionArgument.argument("timerFunction")
                                                 .executes(c -> executeStart(c, true, true))
                                         )
                                 )
@@ -88,7 +105,7 @@ public class PlayerRespawnFeature extends Feature implements Listener {
                 .then(Commands.literal("stop")
                         .then(Commands.argument("players", ArgumentTypes.players())
                                 .executes(c -> executeStop(c, false))
-                                .then(FunctionArgumentType.argument("timerFunction")
+                                .then(FunctionArgument.argument("timerFunction")
                                         .executes(c -> executeStop(c, true))
                                 )
                         )
@@ -101,7 +118,7 @@ public class PlayerRespawnFeature extends Feature implements Listener {
 
         List<Player> players = context.getArgument("players", PlayerSelectorArgumentResolver.class).resolve(context.getSource());
         int delay = IntegerArgumentType.getInteger(context, "respawnSeconds");
-        Identifier timerFunction = hasTimerFunction ? FunctionArgumentType.get(context, "timerFunction") : null;
+        Identifier timerFunction = hasTimerFunction ? FunctionArgument.getIdentifier(context, "timerFunction") : null;
 
         players.forEach(p -> settings.put(p, new RespawnPlayer(p, delay, timerFunction)));
 
@@ -128,7 +145,7 @@ public class PlayerRespawnFeature extends Feature implements Listener {
 
         List<Player> players = new ArrayList<>(context.getArgument("players", PlayerSelectorArgumentResolver.class).resolve(context.getSource()));
         int delay = hasRespawnSeconds ? IntegerArgumentType.getInteger(context, "respawnSeconds") : -1;
-        Identifier timerFunction = hasTimerFunction ? FunctionArgumentType.get(context, "timerFunction") : null;
+        Identifier timerFunction = hasTimerFunction ? FunctionArgument.getIdentifier(context, "timerFunction") : null;
 
         players.removeIf(spectators::contains);
         players.forEach(p -> {
@@ -154,7 +171,7 @@ public class PlayerRespawnFeature extends Feature implements Listener {
         FFCommandSourceStack source = FFCommandSourceStack.of(context.getSource());
 
         List<Player> players = new ArrayList<>(context.getArgument("players", PlayerSelectorArgumentResolver.class).resolve(context.getSource()));
-        Identifier timerFunction = hasTimerFunction ? FunctionArgumentType.get(context, "timerFunction") : null;
+        Identifier timerFunction = hasTimerFunction ? FunctionArgument.getIdentifier(context, "timerFunction") : null;
 
         for (Iterator<Player> it = players.iterator(); it.hasNext(); ) {
             Player player = it.next();
@@ -233,24 +250,13 @@ public class PlayerRespawnFeature extends Feature implements Listener {
     }
 
     public Score updateTimerScore(Player player, int value) {
-        Scoreboard sb = getServer().getScoreboardManager().getMainScoreboard();
-        Objective objective = sb.getObjective(SCORE_NAME);
-        if (objective == null)
-            objective = sb.registerNewObjective(SCORE_NAME, Criteria.DUMMY, SCORE_DISPLAY_NAME);
-
-        Score score = objective.getScore(player);
+        Score score = getTimerObjectiveOrCreate().getScore(player);
         score.setScore(value);
         return score;
     }
 
     public void resetTimerScore(Player player) {
-        Scoreboard sb = getServer().getScoreboardManager().getMainScoreboard();
-        Objective objective = sb.getObjective(SCORE_NAME);
-        if (objective == null)
-            return;
-
-        Score score = objective.getScore(player);
-        score.resetScore();
+        getTimerObjective().ifPresent(objective -> objective.getScore(player).resetScore());
     }
 
 

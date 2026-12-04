@@ -1,6 +1,6 @@
 package com.gmail.necnionch.myplugin.functionforge.bukkit.feature;
 
-import com.gmail.necnionch.myplugin.functionforge.bukkit.util.ComponentArgument;
+import com.gmail.necnionch.myplugin.functionforge.bukkit.command.argument.ComponentArgument;
 import com.gmail.necnionch.myplugin.functionforge.bukkit.util.FFUtil;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.LiteralMessage;

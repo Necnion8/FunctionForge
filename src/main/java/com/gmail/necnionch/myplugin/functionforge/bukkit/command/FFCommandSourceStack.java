@@ -1,4 +1,4 @@
-package com.gmail.necnionch.myplugin.functionforge.bukkit.util;
+package com.gmail.necnionch.myplugin.functionforge.bukkit.command;
 
 import io.papermc.paper.adventure.PaperAdventure;
 import io.papermc.paper.command.brigadier.CommandSourceStack;

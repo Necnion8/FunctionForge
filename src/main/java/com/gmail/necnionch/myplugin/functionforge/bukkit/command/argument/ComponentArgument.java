@@ -1,5 +1,6 @@
-package com.gmail.necnionch.myplugin.functionforge.bukkit.util;
+package com.gmail.necnionch.myplugin.functionforge.bukkit.command.argument;
 
+import com.gmail.necnionch.myplugin.functionforge.bukkit.util.FFUtil;
 import com.google.gson.JsonParseException;
 import com.mojang.brigadier.LiteralMessage;
 import com.mojang.brigadier.arguments.StringArgumentType;

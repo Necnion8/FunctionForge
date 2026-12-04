@@ -1,6 +1,6 @@
 package com.gmail.necnionch.myplugin.functionforge.bukkit.feature;
 
-import com.gmail.necnionch.myplugin.functionforge.bukkit.util.FFCommandSourceStack;
+import com.gmail.necnionch.myplugin.functionforge.bukkit.command.FFCommandSourceStack;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
