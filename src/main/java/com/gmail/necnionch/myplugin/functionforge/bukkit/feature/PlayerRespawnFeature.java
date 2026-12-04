@@ -410,21 +410,22 @@ public class PlayerRespawnFeature extends Feature implements Listener {
             return;
         }
 
-        boolean denied = false;
+        boolean ignoredSpectator = false;
+
         for (Entity e : world.getNearbyEntities(block.getBoundingBox())) {
             if (!(e instanceof LivingEntity)) continue;
 
             if (e instanceof Player && spectators.contains(e)) {
+                ignoredSpectator = true;
                 continue;
             }
 
             if (shape.overlaps(e.getBoundingBox())) {
-                denied = true;
-                break;
+                return;
             }
         }
 
-        if (!denied) {
+        if (ignoredSpectator) {
             event.setBuildable(true);
         }
     }
