@@ -403,15 +403,9 @@ public class PlayerRespawnFeature extends Feature implements Listener {
 
         // 配置予定ブロックの衝突形状
         VoxelShape shape = event.getBlockData().getCollisionShape(loc);
-
-        // 衝突形状がない場合は従来どおり配置を許可
-        if (shape.getBoundingBoxes().isEmpty()) {
-            event.setBuildable(true);
-            return;
-        }
+        if (shape.getBoundingBoxes().isEmpty()) return;
 
         boolean ignoredSpectator = false;
-
         for (Entity e : world.getNearbyEntities(block.getBoundingBox())) {
             if (!(e instanceof LivingEntity)) continue;
 
