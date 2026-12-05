@@ -6,7 +6,6 @@ import io.papermc.paper.text.PaperComponents;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.functions.CommandFunction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerFunctionManager;
@@ -19,6 +18,7 @@ import org.bukkit.craftbukkit.command.VanillaCommandWrapper;
 import org.bukkit.entity.Entity;
 
 import java.io.IOException;
+import java.util.OptionalInt;
 import java.util.function.Consumer;
 
 @SuppressWarnings({"unused", "UnusedReturnValue"})
@@ -64,37 +64,47 @@ public class FFUtil {
         return Identifier.fromNamespaceAndPath(key.getNamespace(), key.getKey());
     }
 
-    public static boolean executeFunction(CommandSourceStack source, Identifier functionId) {
+    public static OptionalInt executeFunction(CommandSourceStack source, Identifier functionId) {
         MinecraftServer server = ((CraftServer) Bukkit.getServer()).getServer();
         ServerFunctionManager manager = server.getFunctions();
 
-        CommandFunction<CommandSourceStack> function = manager.get(functionId).orElse(null);
-        if (function == null) return false;
+        if (manager.get(functionId).isEmpty()) return OptionalInt.empty();
 
-        manager.execute(function, source);
-        return true;
+        int[] result = new int[1];
+        boolean[] received = new boolean[1];
+
+        server.getCommands().performPrefixedCommand(
+                source.withPermission(LevelBasedPermissionSet.GAMEMASTER)
+                        .withCallback((success, value) -> {
+                            if (success) {
+                                result[0] = value;
+                                received[0] = true;
+                            }
+                        }),
+                "function " + functionId
+        );
+
+        return received[0] ? OptionalInt.of(result[0]) : OptionalInt.empty();
     }
 
-    public static boolean executeFunction(CommandSender sender, Identifier functionId, Consumer<BukkitCommandSourceStackBuilder> builder) {
+    public static OptionalInt executeFunction(CommandSender sender, Identifier functionId, Consumer<BukkitCommandSourceStackBuilder> builder) {
         BukkitCommandSourceStackBuilder sourceBuilder = BukkitCommandSourceStackBuilder.of(
-                VanillaCommandWrapper.getListener(sender)
-                        .withMaximumPermission(LevelBasedPermissionSet.GAMEMASTER)
-                        .withSuppressedOutput()
+                VanillaCommandWrapper.getListener(sender).withSuppressedOutput()
         );
         builder.accept(sourceBuilder);
         return executeFunction(sourceBuilder.build(), functionId);
     }
 
-    public static boolean executeFunction(CommandSender sender, Identifier functionId) {
+    public static OptionalInt executeFunction(CommandSender sender, Identifier functionId) {
         return executeFunction(sender, functionId, b -> {
         });
     }
 
-    public static boolean executeFunction(CommandSender sender, NamespacedKey functionId, Consumer<BukkitCommandSourceStackBuilder> builder) {
+    public static OptionalInt executeFunction(CommandSender sender, NamespacedKey functionId, Consumer<BukkitCommandSourceStackBuilder> builder) {
         return executeFunction(sender, convertFromNamespacedKey(functionId), builder);
     }
 
-    public static boolean executeFunction(CommandSender sender, NamespacedKey functionId) {
+    public static OptionalInt executeFunction(CommandSender sender, NamespacedKey functionId) {
         return executeFunction(sender, functionId, b -> {});
     }
 

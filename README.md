@@ -65,11 +65,11 @@ Minecraft 1.15 や 1.19 向けに開発した従来のプラグイン
 **統合予定**
 - [AsyncFunctionReload](https://github.com/Necnion8/AsyncFunctionReload) - データパック .mcfunction の高速リロード
   - .mcfunction の非同期リロード
-- [CELevelSystem](https://github.com/Necnion8/CELevelSystem) - レベルシステム
-  - 経験値とレベル設定コマンド
 
 **統合せず独立** (または廃止)
-- [FFSideboard](https://github.com/Necnion8/FFSideboard) - Tellraw JSON 形式でのスコアボード作成＆表示
-- [FFStagegen](https://github.com/Necnion8/https://github.com/Necnion8/FFStagegen) - ゲームステージの生成＆制御
+- [FFSideboard](https://github.com/Necnion8/FFSideboard) - Tellraw JSON 形式でのスコアボード作成＆表示 (旧 SideboardPerPlayer)
+- [FFStagegen](https://github.com/Necnion8/FFStagegen) - ゲームステージの生成＆制御 (旧 CEStageGenerator)
 - [CEGUIPanel](https://github.com/Necnion8/CEGUIPanel) - コマンド機能を統合したGUI作成
 - ~~[CETeamSetPrefix](https://github.com/Necnion8/CETeamSetPrefix) - チーム接頭辞/接尾辞の設定補助~~ (MC 1.21.5 以上で不要)
+- ~~[CELevelSystem](https://github.com/Necnion8/CELevelSystem) - レベル称号の表示設定~~ ([ConditionalPlaceholders](https://github.com/Wertik/ConditionalPlaceholders)で代用)
+
