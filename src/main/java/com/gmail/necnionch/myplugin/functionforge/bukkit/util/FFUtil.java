@@ -1,25 +1,17 @@
 package com.gmail.necnionch.myplugin.functionforge.bukkit.util;
 
-import com.gmail.necnionch.myplugin.functionforge.bukkit.command.BukkitCommandSourceStackBuilder;
 import com.google.gson.JsonSyntaxException;
 import io.papermc.paper.text.PaperComponents;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
-import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.ServerFunctionManager;
-import net.minecraft.server.permissions.LevelBasedPermissionSet;
-import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.CommandSender;
-import org.bukkit.craftbukkit.CraftServer;
-import org.bukkit.craftbukkit.command.VanillaCommandWrapper;
 import org.bukkit.entity.Entity;
 
 import java.io.IOException;
 import java.util.OptionalInt;
-import java.util.function.Consumer;
+import java.util.UUID;
 
 @SuppressWarnings({"unused", "UnusedReturnValue"})
 public class FFUtil {
@@ -64,48 +56,36 @@ public class FFUtil {
         return Identifier.fromNamespaceAndPath(key.getNamespace(), key.getKey());
     }
 
-    public static OptionalInt executeFunction(CommandSourceStack source, Identifier functionId) {
-        MinecraftServer server = ((CraftServer) Bukkit.getServer()).getServer();
-        ServerFunctionManager manager = server.getFunctions();
-
-        if (manager.get(functionId).isEmpty()) return OptionalInt.empty();
-
-        int[] result = new int[1];
-        boolean[] received = new boolean[1];
-
-        server.getCommands().performPrefixedCommand(
-                source.withPermission(LevelBasedPermissionSet.GAMEMASTER)
-                        .withCallback((success, value) -> {
-                            if (success) {
-                                result[0] = value;
-                                received[0] = true;
-                            }
-                        }),
-                "function " + functionId
-        );
-
-        return received[0] ? OptionalInt.of(result[0]) : OptionalInt.empty();
+    public static FunctionExecutor.Builder executeFunction() {
+        return FunctionExecutor.builder();
     }
 
-    public static OptionalInt executeFunction(CommandSender sender, Identifier functionId, Consumer<BukkitCommandSourceStackBuilder> builder) {
-        BukkitCommandSourceStackBuilder sourceBuilder = BukkitCommandSourceStackBuilder.of(
-                VanillaCommandWrapper.getListener(sender).withSuppressedOutput()
-        );
-        builder.accept(sourceBuilder);
-        return executeFunction(sourceBuilder.build(), functionId);
+    public static OptionalInt executeFunction(Identifier functionId) {
+        return executeFunction().build().execute(functionId);
     }
 
-    public static OptionalInt executeFunction(CommandSender sender, Identifier functionId) {
-        return executeFunction(sender, functionId, b -> {
-        });
+    public static OptionalInt executeFunction(NamespacedKey functionId) {
+        return  executeFunction().build().execute(functionId);
     }
 
-    public static OptionalInt executeFunction(CommandSender sender, NamespacedKey functionId, Consumer<BukkitCommandSourceStackBuilder> builder) {
-        return executeFunction(sender, convertFromNamespacedKey(functionId), builder);
+    public static OptionalInt executeFunctionTag(Identifier tagId) {
+        return executeFunction().build().executeTag(tagId);
     }
 
-    public static OptionalInt executeFunction(CommandSender sender, NamespacedKey functionId) {
-        return executeFunction(sender, functionId, b -> {});
+    public static OptionalInt executeFunctionTag(NamespacedKey tagId) {
+        return executeFunction().build().executeTag(tagId);
+    }
+
+    public static int[] convertUuidToIntArray(UUID uuid) {
+        long most = uuid.getMostSignificantBits();
+        long least = uuid.getLeastSignificantBits();
+
+        return new int[]{
+                (int) (most >>> 32),
+                (int) most,
+                (int) (least >>> 32),
+                (int) least
+        };
     }
 
 }

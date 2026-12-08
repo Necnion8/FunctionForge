@@ -492,7 +492,7 @@ public class PlayerRespawnFeature extends Feature implements Listener {
         public void executeFunction() {
             if (timerFunction == null)
                 return;
-            FFUtil.executeFunction(player, timerFunction);
+            FFUtil.executeFunction().sender(player).build().execute(timerFunction);
         }
 
     }
